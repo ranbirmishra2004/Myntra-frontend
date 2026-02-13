@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, StyleSheet, ScrollView, ActivityIndicator, Text, Animated } from 'react-native';
+import { View, StyleSheet, ScrollView, ActivityIndicator, Text, Animated, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 // Import newly created luxury components
@@ -29,7 +29,7 @@ const LuxuryScreen = ({ navigation }) => {
         {
           toValue: 1,
           duration: 1000, // 1 second fade in
-          useNativeDriver: true,
+          useNativeDriver: Platform.OS !== 'web',
         }
       ).start();
     }, 1500);

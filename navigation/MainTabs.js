@@ -110,6 +110,22 @@ function BagStack() {
     );
 }
 
+function FwdStack() {
+    return (
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="Fwd" component={FwdScreen} />
+        </Stack.Navigator>
+    );
+}
+
+function LuxuryStack() {
+    return (
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="Luxury" component={LuxuryScreen} />
+        </Stack.Navigator>
+    );
+}
+
 // ...
 const MainTabs = () => {
     const insets = useSafeAreaInsets();
@@ -160,7 +176,7 @@ const MainTabs = () => {
             />
                         <Tab.Screen
                 name="FwdTab"
-                component={FwdScreen} 
+                component={FwdStack} 
                 options={{
                     tabBarLabel: 'fwd',
                     tabBarIcon: ({ color }) => (
@@ -170,7 +186,7 @@ const MainTabs = () => {
             />
             <Tab.Screen
                 name="LuxuryTab"
-                component={LuxuryScreen} // This can be replaced with a dedicated screen later
+                component={LuxuryStack} // This can be replaced with a dedicated screen later
                 options={{
                     tabBarLabel: 'Luxury',
                     tabBarIcon: ({ color }) => (

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Image, Pressable, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { useTheme } from '../../src/hooks/useTheme';
@@ -22,14 +22,14 @@ const StudioPostCard = ({ post, navigation }) => {
     ? { uri: post.source }
     : null;
 
-  // Call useVideoPlayer unconditionally at the top level
-  const player = useVideoPlayer(videoSource, videoSource ? (player) => {
+  // Call useVideoPlayer unconditionally at the top level, but only if not on web
+  const player = Platform.OS !== 'web' && videoSource ? useVideoPlayer(videoSource, (player) => {
     player.rate = 1.0;
     player.volume = 1.0;
     player.muted = false;
     player.loop = true;
     player.play();
-  } : undefined);
+  }) : null;
 
   return (
     <View style={[styles.container, { backgroundColor: theme.primary }]}>
@@ -42,12 +42,14 @@ const StudioPostCard = ({ post, navigation }) => {
           post.type === 'image' ? (
             <Image source={post.source} style={styles.postImage} />
           ) : (
-            post.type === 'video' && player && (
+            post.type === 'video' && Platform.OS !== 'web' && player ? (
               <VideoView
                 key={post.id}
                 player={player}
                 style={styles.postImage}
               />
+            ) : (
+              <View style={styles.postImage}><Text style={{color: theme.text}}>Video not supported on web</Text></View>
             )
           )
         ) : (
@@ -99,6 +101,9 @@ const styles = StyleSheet.create({
   postImage: {
     width: '100%',
     height: 500,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#000',
   },
   actions: {
     flexDirection: 'row',
@@ -118,3 +123,4 @@ const styles = StyleSheet.create({
 });
 
 export default StudioPostCard;
+
