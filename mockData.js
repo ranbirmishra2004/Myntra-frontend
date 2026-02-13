@@ -1,0 +1,196 @@
+import ImageAssets from './utils/imageAssets';
+
+const creators = {
+  '1': { name: 'Creator 1', avatar: ImageAssets.Man.cargoPantsWithFrontPocket3 },
+  '2': { name: 'Creator 2', avatar: ImageAssets.Man.colorBlockBucketHat3 },
+  '3': { name: 'Creator 3', avatar: ImageAssets.Man.hoodieInBlue1 },
+  '4': { name: 'Creator 4', avatar: ImageAssets.Man.jacketWithHoodInStone2 },
+  '5': { name: 'Creator 5', avatar: ImageAssets.Man.pants1 },
+  '6': { name: 'Creator 6', avatar: ImageAssets.Man.shirts1 },
+  '7': { name: 'Creator 7', avatar: ImageAssets.Man.shorts1 },
+  '8': { name: 'Creator 8', avatar: ImageAssets.Man.tshirts1 },
+  '9': { name: 'Creator 9', avatar: ImageAssets.Man.tshirts2 },
+  '10': { name: 'Creator 10', avatar: ImageAssets.Man.sleeveFlowerPrintRevere },
+};
+
+const products = {
+  '1': { _id: '1', name: 'Cargo Pants', brand: 'Brand A', price: 1999, originalPrice: 2999, discount: 33, averageRating: 4.5, totalReviews: 120, images: [(ImageAssets.Products && ImageAssets.Products.p1)], sizes: ['S', 'M', 'L', 'XL'], colors: ['Black', 'Khaki'] },
+  '2': { _id: '2', name: 'Platform Sneakers', brand: 'Brand B', price: 2499, originalPrice: 3499, discount: 29, averageRating: 4.2, totalReviews: 85, images: [(ImageAssets.Products && ImageAssets.Products.p2)], sizes: ['6', '7', '8', '9'], colors: ['White', 'Black'] },
+  '3': { _id: '3', name: 'Crossbody Bag', brand: 'Brand C', price: 1299, originalPrice: 1799, discount: 28, averageRating: 4.7, totalReviews: 200, images: [(ImageAssets.Products && ImageAssets.Products.p3)], sizes: ['One Size'], colors: ['Brown', 'Black'] },
+  '4': { _id: '4', name: 'Butterfly Necklace', brand: 'Brand D', price: 799, originalPrice: 999, discount: 20, averageRating: 4.8, totalReviews: 150, images: [(ImageAssets.Products && ImageAssets.Products.p4)], sizes: ['One Size'], colors: ['Gold', 'Silver'] },
+  '5': { _id: '5', name: 'T-Shirt', brand: 'Brand E', price: 499, originalPrice: 699, discount: 29, averageRating: 4.0, totalReviews: 90, images: [(ImageAssets.Products && ImageAssets.Products.p5)], sizes: ['S', 'M', 'L'], colors: ['White', 'Blue'] },
+  '6': { _id: '6', name: 'Scarf', brand: 'Brand F', price: 299, originalPrice: 399, discount: 25, averageRating: 4.3, totalReviews: 60, images: [(ImageAssets.Products && ImageAssets.Products.p6)], sizes: ['One Size'], colors: ['Red', 'Blue'] },
+  '7': { _id: '7', name: 'Backpack', brand: 'Brand G', price: 1599, originalPrice: 2199, discount: 27, averageRating: 4.6, totalReviews: 110, images: [(ImageAssets.Products && ImageAssets.Products.p7)], sizes: ['One Size'], colors: ['Black', 'Gray'] },
+  '8': { _id: '8', name: 'Ring', brand: 'Brand H', price: 999, originalPrice: 1299, discount: 23, averageRating: 4.9, totalReviews: 180, images: [(ImageAssets.Products && ImageAssets.Products.p8)], sizes: ['One Size'], colors: ['Gold', 'Silver'] },
+  '9': { _id: '9', name: 'Shirt', brand: 'Brand I', price: 1799, originalPrice: 2499, discount: 28, averageRating: 4.4, totalReviews: 95, images: [ImageAssets.Man.shirts2], sizes: ['S', 'M', 'L', 'XL'], colors: ['White', 'Blue'] },
+  '10': { _id: '10', name: 'Sunglasses', brand: 'Brand J', price: 599, originalPrice: 799, discount: 25, averageRating: 4.1, totalReviews: 75, images: [ImageAssets.Accessories.sunglasses1], sizes: ['One Size'], colors: ['Black', 'Brown'] },
+  '11': { _id: '11', name: 'Women\'s Top', brand: 'Brand K', price: 899, originalPrice: 1199, discount: 25, averageRating: 4.5, totalReviews: 130, images: [ImageAssets.Woman.category5], sizes: ['S', 'M', 'L'], colors: ['Pink', 'White'] },
+  '12': { _id: '12', name: 'Women\'s Dress', brand: 'Brand L', price: 1299, originalPrice: 1699, discount: 24, averageRating: 4.7, totalReviews: 160, images: [ImageAssets.Woman.category6], sizes: ['S', 'M', 'L'], colors: ['Black', 'Red'] },
+  '13': { _id: '13', name: 'Women\'s Jeans', brand: 'Brand M', price: 1599, originalPrice: 2099, discount: 24, averageRating: 4.3, totalReviews: 140, images: [ImageAssets.Woman.category7], sizes: ['26', '28', '30'], colors: ['Blue', 'Black'] },
+  '14': { _id: '14', name: 'Women\'s Favicon Tee', brand: 'Brand N', price: 799, originalPrice: 999, discount: 20, averageRating: 4.2, totalReviews: 80, images: [ImageAssets.Woman.favicon], sizes: ['S', 'M', 'L'], colors: ['White', 'Gray'] },
+  '15': { _id: '15', name: 'Facebook Shirt', brand: 'Brand O', price: 699, originalPrice: 899, discount: 22, averageRating: 4.0, totalReviews: 70, images: [ImageAssets.Woman.fb], sizes: ['S', 'M', 'L'], colors: ['Blue', 'White'] },
+  '16': { _id: '16', name: 'For Her Dress', brand: 'Brand P', price: 1899, originalPrice: 2499, discount: 24, averageRating: 4.8, totalReviews: 190, images: [ImageAssets.Woman.forHer2], sizes: ['S', 'M', 'L'], colors: ['Black', 'White'] },
+  '17': { _id: '17', name: 'Women\'s Sports Shoe', brand: 'Brand Q', price: 2499, originalPrice: 3299, discount: 24, averageRating: 4.4, totalReviews: 100, images: [ImageAssets.Woman.gShoe1], sizes: ['6', '7', '8'], colors: ['White', 'Pink'] },
+  '18': { _id: '18', name: 'Women\'s Running Shoe', brand: 'Brand R', price: 2299, originalPrice: 2999, discount: 23, averageRating: 4.5, totalReviews: 120, images: [ImageAssets.Woman.gShoe2], sizes: ['6', '7', '8'], colors: ['Black', 'Gray'] },
+  '19': { _id: '19', name: 'Women\'s Casual Shoe', brand: 'Brand S', price: 1899, originalPrice: 2499, discount: 24, averageRating: 4.6, totalReviews: 110, images: [ImageAssets.Woman.gShoe3], sizes: ['6', '7', '8'], colors: ['Brown', 'Black'] },
+  '20': { _id: '20', name: 'Women\'s Fashion Shoe', brand: 'Brand T', price: 1999, originalPrice: 2599, discount: 23, averageRating: 4.7, totalReviews: 130, images: [ImageAssets.Woman.gShoe4], sizes: ['6', '7', '8'], colors: ['Red', 'Black'] },
+  '21': { _id: '21', name: 'Women\'s Casual Top', brand: 'Brand U', price: 799, originalPrice: 999, discount: 20, averageRating: 4.1, totalReviews: 85, images: [ImageAssets.Woman.girl1], sizes: ['S', 'M', 'L'], colors: ['White', 'Blue'] },
+  '22': { _id: '22', name: 'Women\'s Graphic Tee', brand: 'Brand V', price: 699, originalPrice: 899, discount: 22, averageRating: 4.3, totalReviews: 95, images: [ImageAssets.Woman.girl2], sizes: ['S', 'M', 'L'], colors: ['Black', 'White'] },
+};
+
+export const posts = [
+  {
+    id: '1',
+    creatorId: '1',
+    type: 'image',
+    source: ImageAssets.Man.jacketWithHoodInStone4,
+    caption: 'This is a great look! #fashion #style',
+    likes: 123,
+    comments: 12,
+    shoppableTags: [
+      { productId: '1', position: { x: 0.3, y: 0.5 } },
+    ],
+  },
+  {
+    id: '2',
+    creatorId: '2',
+    type: 'video',
+    source: 'http://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4',
+    caption: 'Check out this video! #video #fashion',
+    likes: 456,
+    comments: 34,
+    shoppableTags: [
+      { productId: '2', position: { x: 0.6, y: 0.7 } },
+    ],
+  },
+  {
+    id: '3',
+    creatorId: '3',
+    type: 'image',
+    source: ImageAssets.Man.slimFormalShirtInWhite3,
+    caption: 'New collection vibes! #ootd',
+    likes: 200,
+    comments: 25,
+    shoppableTags: [
+      { productId: '3', position: { x: 0.2, y: 0.4 } },
+    ],
+  },
+  {
+    id: '4',
+    creatorId: '4',
+    type: 'image',
+    source: ImageAssets.Man.taperedPantsInCamel1,
+    caption: 'Summer essentials! #summer',
+    likes: 300,
+    comments: 15,
+    shoppableTags: [
+      { productId: '4', position: { x: 0.5, y: 0.8 } },
+    ],
+  },
+  {
+    id: '5',
+    creatorId: '5',
+    type: 'video',
+    source: 'http://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4',
+    caption: 'Workout routine! #fitness',
+    likes: 500,
+    comments: 40,
+    shoppableTags: [
+      { productId: '5', position: { x: 0.7, y: 0.3 } },
+    ],
+  },
+  {
+    id: '6',
+    creatorId: '6',
+    type: 'image',
+    source: ImageAssets.Man.tshirts5,
+    caption: 'Cozy night in! #homedecor',
+    likes: 150,
+    comments: 10,
+    shoppableTags: [
+      { productId: '6', position: { x: 0.4, y: 0.6 } },
+    ],
+  },
+  {
+    id: '7',
+    creatorId: '7',
+    type: 'image',
+    source: ImageAssets.Man.tshirts8,
+    caption: 'Travel diaries! #wanderlust',
+    likes: 250,
+    comments: 30,
+    shoppableTags: [
+      { productId: '7', position: { x: 0.1, y: 0.9 } },
+    ],
+  },
+  {
+    id: '8',
+    creatorId: '8',
+    type: 'video',
+    source: 'http://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4',
+    caption: 'Quick makeup tutorial! #beauty',
+    likes: 350,
+    comments: 20,
+    shoppableTags: [
+      { productId: '8', position: { x: 0.8, y: 0.2 } },
+    ],
+  },
+  {
+    id: '9',
+    creatorId: '9',
+    type: 'image',
+    source: ImageAssets.Man.tshirts10,
+    caption: 'Book recommendations! #books',
+    likes: 180,
+    comments: 18,
+    shoppableTags: [
+      { productId: '9', position: { x: 0.5, y: 0.1 } },
+    ],
+  },
+  {
+    id: '10',
+    creatorId: '10',
+    type: 'image',
+    source: ImageAssets.Man.shirts3,
+    caption: 'Daily outfit inspiration! #fashionblog',
+    likes: 400,
+    comments: 35,
+    shoppableTags: [
+      { productId: '10', position: { x: 0.9, y: 0.4 } },
+    ],
+  },
+];
+
+const stories = [
+  { creatorId: '1', image: ImageAssets.background.banner1 },
+  { creatorId: '2', image: ImageAssets.background.banner2 },
+  { creatorId: '3', image: ImageAssets.background.banner3 },
+  { creatorId: '4', image: ImageAssets.background.banner4 },
+  { creatorId: '5', image: ImageAssets.background.background2 },
+  { creatorId: '6', image: ImageAssets.background.background3 },
+  { creatorId: '7', image: ImageAssets.background.slide16 },
+  { creatorId: '8', image: ImageAssets.background.phone },
+  { creatorId: '9', image: ImageAssets.background.bg1 },
+  { creatorId: '10', image: ImageAssets.background.bg2 },
+];
+
+const trendingLooks = [
+  { id: '1', title: 'Look 1', image: ImageAssets.Man.shirts4 },
+  { id: '2', title: 'Look 2', image: ImageAssets.Man.shirts5 },
+  { id: '3', title: 'Look 3', image: ImageAssets.Man.shirts6 },
+  { id: '4', title: 'Look 4', image: ImageAssets.Man.shirts7 },
+  { id: '5', title: 'Look 5', image: ImageAssets.Man.shirts9 },
+  { id: '6', title: 'Look 6', image: ImageAssets.Man.shorts2 },
+  { id: '7', title: 'Look 7', image: ImageAssets.Man.shorts4 },
+  { id: '8', title: 'Look 8', image: ImageAssets.Man.shorts5 },
+  { id: '9', title: 'Look 9', image: ImageAssets.Man.shorts6 },
+  { id: '10', title: 'Look 10', image: ImageAssets.Woman.andresJasso },
+  { id: '11', title: 'Look 11', image: ImageAssets.Woman.antonLevin },
+  { id: '12', title: 'Look 12', image: ImageAssets.Woman.beanieInChocolateBrown2 },
+  { id: '13', title: 'Look 13', image: ImageAssets.Woman.beanieInChocolateBrown3 },
+  { id: '14', title: 'Look 14', image: ImageAssets.Woman.bogdanGlisik },
+  { id: '15', title: 'Look 15', image: ImageAssets.Woman.calvinLupiya },
+  { id: '16', title: 'Look 16', image: ImageAssets.Woman.ethanHaddox },
+];
+
+export { creators, products, stories, trendingLooks };
