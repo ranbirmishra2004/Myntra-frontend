@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import axios from 'axios';
-
-const API_URL = 'http://10.0.2.2:5000/api';
+import axiosInstance from '../../utils/axios';
 
 export default function OrderTrackingScreen({ route, navigation }) {
   const { orderId } = route.params;
@@ -17,7 +15,7 @@ export default function OrderTrackingScreen({ route, navigation }) {
   const fetchOrderDetails = async () => {
     try {
       const token = await AsyncStorage.getItem('token');
-      const res = await axios.get(`${API_URL}/orders/${orderId}`, {
+      const res = await axiosInstance.get(`/orders/${orderId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setOrder(res.data);
@@ -64,7 +62,7 @@ export default function OrderTrackingScreen({ route, navigation }) {
           onPress: async () => {
             try {
               const token = await AsyncStorage.getItem('token');
-              await axios.put(`${API_URL}/orders/${orderId}/cancel`, {}, {
+              await axiosInstance.put(`/orders/${orderId}/cancel`, {}, {
                 headers: { Authorization: `Bearer ${token}` }
               });
               Alert.alert('Success', 'Order cancelled successfully');

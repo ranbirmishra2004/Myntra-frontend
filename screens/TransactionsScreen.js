@@ -4,8 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Picker } from '@react-native-picker/picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useTheme } from '../src/hooks/useTheme';
-import axios from 'axios';
-import { API_URL } from '@env';
+import axiosInstance from '../../utils/axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
@@ -37,7 +36,7 @@ const TransactionsScreen = ({ navigation }) => {
         return;
       }
       console.log('Token being sent for transactions fetch:', token); // Debugging line
-      const response = await axios.get(`${API_URL}/payments/transactions`, {
+      const response = await axiosInstance.get(`/payments/transactions`, {
         headers: { Authorization: `Bearer ${token}` },
         params: { filterType, sortBy, selectedDate: selectedDate?.toISOString() },
       });
@@ -54,7 +53,7 @@ const TransactionsScreen = ({ navigation }) => {
   const handleDownloadReceipt = async (transactionId) => {
     try {
       const token = await AsyncStorage.getItem('token');
-      const response = await axios.get(`${API_URL}/payments/transactions/${transactionId}/receipt`, {
+      const response = await axiosInstance.get(`/payments/transactions/${transactionId}/receipt`, {
         headers: { Authorization: `Bearer ${token}` },
         responseType: 'arraybuffer', // Important for file downloads
       });
@@ -80,7 +79,7 @@ const TransactionsScreen = ({ navigation }) => {
     try {
       // Replace with your actual backend endpoint and authentication
       const token = await AsyncStorage.getItem('token');
-      const response = await axios.get(`${API_URL}/payments/transactions/export?format=${format}`, {
+      const response = await axiosInstance.get(`/payments/transactions/export?format=${format}`, {
         headers: {
           Authorization: `Bearer ${token}`,
           'Accept': format === 'pdf' ? 'application/pdf' : 'text/csv'

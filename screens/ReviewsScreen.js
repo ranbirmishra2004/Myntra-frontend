@@ -3,8 +3,7 @@ import { View, Text, StyleSheet, SafeAreaView, FlatList, ActivityIndicator, Pres
 import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../src/hooks/useTheme';
-import axios from 'axios';
-import { API_URL } from '@env'; // Assuming API_URL is available through @env
+import axiosInstance from '../../utils/axios';
 
 const ReviewsScreen = ({ route, navigation }) => {
   const { theme } = useTheme();
@@ -166,7 +165,7 @@ const ReviewsScreen = ({ route, navigation }) => {
         return;
       }
       try {
-        const res = await axios.get(`${API_URL}/reviews/${productId}`);
+        const res = await axiosInstance.get(`/reviews/${productId}`);
         const fetchedReviews = res.data?.reviews || [];
         setReviews(fetchedReviews);
         

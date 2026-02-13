@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ScrollView, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import axios from 'axios';
-
-import { API_URL } from '@env';
+import axiosInstance from '../../utils/axios';
 
 export default function CheckoutScreen({ route, navigation }) {
   const { totalAmount, items } = route.params;
@@ -27,7 +25,7 @@ export default function CheckoutScreen({ route, navigation }) {
   const fetchAddresses = async () => {
     try {
       const token = await AsyncStorage.getItem('token');
-      const res = await axios.get(`${API_URL}/addresses`, {
+      const res = await axiosInstance.get(`/addresses`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setAddresses(res.data);
@@ -75,7 +73,7 @@ export default function CheckoutScreen({ route, navigation }) {
         couponCode: couponCode || undefined,
       };
 
-      const res = await axios.post(`${API_URL}/orders`, orderData, {
+      const res = await axiosInstance.post(`/orders`, orderData, {
         headers: { Authorization: `Bearer ${token}` }
       });
 

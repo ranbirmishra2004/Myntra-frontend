@@ -3,8 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert } f
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTheme } from '../src/hooks/useTheme';
 import { AuthContext } from '../context/AuthContext';
-import axios from 'axios';
-import { API_URL } from '@env';
+import axiosInstance from '../../utils/axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const getStyles = (theme) => StyleSheet.create({
@@ -180,7 +179,7 @@ const SettingsScreen = ({ navigation }) => {
   const sendTestNotification = async (type) => {
     try {
       const token = await AsyncStorage.getItem('token');
-      const user = await axios.get(`${API_URL}/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
+      const user = await axiosInstance.get(`/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
       const userId = user.data._id;
       let endpoint = '';
       let data = {};
@@ -199,7 +198,7 @@ const SettingsScreen = ({ navigation }) => {
         case 'order_status':
           // For testing, we need a valid order ID. Let's assume we have one.
           // In a real app, you would get this from the user's orders.
-          const orders = await axios.get(`${API_URL}/orders/transactions`, { headers: { Authorization: `Bearer ${token}` } });
+          const orders = await axiosInstance.get(`/orders/transactions`, { headers: { Authorization: `Bearer ${token}` } });
           if(orders.data.length === 0){
             Alert.alert("No orders found to update status");
             return;
@@ -219,7 +218,7 @@ const SettingsScreen = ({ navigation }) => {
           return;
       }
 
-      await axios[method](`${API_URL}${endpoint}`, data, {
+      await axiosInstance[method](endpoint, data, {
         headers: { Authorization: `Bearer ${token}` }
       });
 

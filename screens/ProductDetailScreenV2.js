@@ -4,13 +4,9 @@ import {
   Alert, Modal, TextInput, ActivityIndicator, Dimensions, Animated, Share
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import axios from 'axios';
-import { Ionicons, Feather, MaterialIcons, FontAwesome5 } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
-
 import { useTheme } from '../src/hooks/useTheme';
 import { coerceBool } from '../utils/coerceBool';
-import { API_URL } from '@env';
+import axiosInstance from '../../utils/axios';
 import RecommendationCarousel from '../components/home/RecommendationCarousel';
 import LocationBottomSheet from '../components/LocationBottomSheet'; // Import the bottom sheet
 
@@ -622,7 +618,7 @@ export default function ProductDetailScreenV2({ route, navigation }) {
             const token = await AsyncStorage.getItem('token');
             if (token) {
                 try {
-                    const recRes = await axios.get(`${API_URL}/products/${productIdToFetch}/recommendations`, { headers: { Authorization: `Bearer ${token}` } });
+                    const recRes = await axiosInstance.get(`/products/${productIdToFetch}/recommendations`, { headers: { Authorization: `Bearer ${token}` } });
                     setRecommendedProducts(recRes.data);
                 } catch (e) {
                     console.log("Error fetching recommendations for mock product", e);
@@ -659,9 +655,9 @@ export default function ProductDetailScreenV2({ route, navigation }) {
 
         // Fetch product, recommendations, and addresses in parallel
         const [productRes, recRes, addressesRes] = await Promise.all([
-          axios.get(`${API_URL}/products/${productIdToFetch}`),
-          token ? axios.get(`${API_URL}/products/${productIdToFetch}/recommendations`, { headers: { Authorization: `Bearer ${token}` } }) : Promise.resolve({ data: [] }),
-          token ? axios.get(`${API_URL}/addresses`, { headers: { Authorization: `Bearer ${token}` } }) : Promise.resolve({ data: [] }),
+          axiosInstance.get(`/products/${productIdToFetch}`),
+          token ? axiosInstance.get(`/products/${productIdToFetch}/recommendations`, { headers: { Authorization: `Bearer ${token}` } }) : Promise.resolve({ data: [] }),
+          token ? axiosInstance.get(`/addresses`, { headers: { Authorization: `Bearer ${token}` } }) : Promise.resolve({ data: [] }),
         ]);
 
         const fetchedProduct = productRes.data;
@@ -692,7 +688,7 @@ export default function ProductDetailScreenV2({ route, navigation }) {
         }
 
         if (token) {
-          await axios.post(`${API_URL}/products/viewed/${fetchedProduct._id}`, {}, { headers: { Authorization: `Bearer ${token}` } });
+          await axiosInstance.post(`/products/viewed/${fetchedProduct._id}`, {}, { headers: { Authorization: `Bearer ${token}` } });
         }
 
         fetchReviews(productIdToFetch);
@@ -736,7 +732,7 @@ export default function ProductDetailScreenV2({ route, navigation }) {
     if (!productIdToFetch) return;
 
     try {
-      const res = await axios.get(`${API_URL}/reviews/${productIdToFetch}`);
+      const res = await axiosInstance.get(`/reviews/${productIdToFetch}`);
       setReviews(res.data?.reviews || []);
     } catch (err) {
       console.log('Error fetching reviews:', err);
@@ -751,7 +747,7 @@ export default function ProductDetailScreenV2({ route, navigation }) {
       const token = await AsyncStorage.getItem('token');
       if (!token) return;
 
-      const res = await axios.get(`${API_URL}/wishlist`, {
+      const res = await axiosInstance.get(`/wishlist`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const isInWishlist = res.data?.some(item => item?.product?._id === productIdToFetch);
@@ -779,7 +775,7 @@ export default function ProductDetailScreenV2({ route, navigation }) {
         return;
       }
 
-      await axios.post(`${API_URL}/cart`, { productId: product._id, quantity: 1, size: selectedSize }, {
+      await axiosInstance.post(`/cart`, { productId: product._id, quantity: 1, size: selectedSize }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       Alert.alert('Success', 'Added to cart');
@@ -803,13 +799,13 @@ export default function ProductDetailScreenV2({ route, navigation }) {
       }
 
       if (isWishlisted) {
-        await axios.delete(`${API_URL}/wishlist/${product._id}`, {
+        await axiosInstance.delete(`/wishlist/${product._id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setIsWishlisted(false);
         Alert.alert('Success', 'Removed from wishlist');
       } else {
-        await axios.post(`${API_URL}/wishlist`, { productId: product._id }, {
+        await axiosInstance.post(`/wishlist`, { productId: product._id }, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setIsWishlisted(true);
@@ -834,7 +830,7 @@ export default function ProductDetailScreenV2({ route, navigation }) {
         return;
       }
 
-      await axios.post(`${API_URL}/reviews/add`,
+      await axiosInstance.post(`/reviews/add`,
         { productId: product._id, rating: reviewRating, comment: reviewComment },
         { headers: { Authorization: `Bearer ${token}` } }
       );

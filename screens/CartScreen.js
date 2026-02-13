@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, Image, SectionList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import axios from 'axios';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../src/hooks/useTheme';
-import { API_URL } from '@env';
+import axiosInstance from '../../utils/axios';
 
 import ImageAssets from '../utils/imageAssets';
 
@@ -160,7 +159,7 @@ export default function CartScreen({ navigation }) {
         return;
       }
       console.log('Token being sent for cart fetch:', token); // Debugging line
-      const res = await axios.get(`${API_URL}/cart`, {
+      const res = await axiosInstance.get(`/cart`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setActiveCartItems(res.data.activeCartItems);
@@ -178,7 +177,7 @@ export default function CartScreen({ navigation }) {
     setActionLoading(true);
     try {
       const token = await AsyncStorage.getItem('token');
-      const res = await axios.put(`${API_URL}/cart/${endpoint}/${itemId}`, {}, {
+      const res = await axiosInstance.put(`/cart/${endpoint}/${itemId}`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setActiveCartItems(res.data.activeCartItems);
@@ -197,7 +196,7 @@ export default function CartScreen({ navigation }) {
     setActionLoading(true);
     try {
       const token = await AsyncStorage.getItem('token');
-      const res = await axios.delete(`${API_URL}/cart/${itemId}`, {
+      const res = await axiosInstance.delete(`/cart/${itemId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setActiveCartItems(res.data.activeCartItems);
@@ -220,7 +219,7 @@ export default function CartScreen({ navigation }) {
     setActionLoading(true);
     try {
       const token = await AsyncStorage.getItem('token');
-      const res = await axios.put(`${API_URL}/cart/${itemId}`, { quantity: newQuantity }, {
+      const res = await axiosInstance.put(`/cart/${itemId}`, { quantity: newQuantity }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setActiveCartItems(res.data.activeCartItems);

@@ -2,8 +2,7 @@ import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import axios from 'axios';
-import { API_URL } from '@env';
+import axiosInstance from './axios';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -52,7 +51,7 @@ export async function sendPushTokenToBackend(expoPushToken) {
       return;
     }
 
-    await axios.post(`${API_URL}/notifications/register-token`, { expoPushToken }, {
+    await axiosInstance.post(`/notifications/register-token`, { expoPushToken }, {
       headers: {
         Authorization: `Bearer ${userToken}`,
       },

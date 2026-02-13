@@ -1,9 +1,8 @@
 import React, { useState, useContext } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
-import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import MyntraLogo from '../components/MyntraLogo';
-import { API_URL } from '@env';
+import axiosInstance from '../../utils/axios';
 
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
@@ -12,7 +11,7 @@ export default function LoginScreen({ navigation }) {
 
   const handleLogin = async () => {
     try {
-      const res = await axios.post(`${API_URL}/auth/login`, { email, password });
+      const res = await axiosInstance.post(`/auth/login`, { email, password });
       // The signIn function will handle setting the token in state and AsyncStorage
       signIn(res.data.token);
     } catch (err) {
